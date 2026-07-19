@@ -1,215 +1,173 @@
 import streamlit as st
-import joblib
 import pandas as pd
+import joblib
+
 st.set_page_config(
-    page_title="Bank Loan Repayment Analysis and Customer Risk Assessment",
-    page_icon="🏦",
+    page_title="Coffee Shop Sales Analysis and Customer Purchase Prediction",
+    page_icon="☕",
     layout="wide"
-)
+    )
 st.markdown("""
-<h1 style='text-align:center;color:#1E88E5;'>🏦Bank Loan Repayment Analysis and Customer Risk Assessment</h>
-<h4 style='text-align:center;color:gray;'> Customer Risk Assessment using Machine Learning</h4>""",unsafe_allow_html=True)
-st.sidebar.title("🗒️Loan Preduction")
+<h1 style='text-align:center;color:#1E88E5;'>☕Coffee Shop Sales Analysis and Customer Purchase Prediction</h>
+<h4 style='text-align:center;color:gray;'> Customer Purchase Prediction Using Machine Learning  </h4>""",unsafe_allow_html=True)
+st.sidebar.title("🗒️Purchase Preduction")
 st.sidebar.info(
     """
     Enter the Customer details.
-    Click Predict to check weather the customer is likely to repay the loan.
+    Click Predict to check weather the customer is likely to High Value Purchase or Normal Purchase")
     """
 )
-# Load the trained model
-model = joblib.load("loan_model.pkl")
-
-st.write("Enter customer details below:")
-#input fields
-col1,col2,col3=st.columns(3)
+# Load trained model
+model = joblib.load("coffee_shop_model.pkl")
+st.write("Enter customer details below to predict")
+# Input fields
+col1,col2=st.column(2)
 with col1:
-    age = st.number_input("Age", min_value=18, max_value=100,value=25)
-    gender=st.selectbox(
-         "Gender",
-        ["Male",
-    "Female",
-    "Other"]
-    )
-    marital_status=st.selectbox(
-         "Marital Status", 
-        ["Single",
-        "Married",
-        "Divorced",
-        "Widowed"]
-    )
-    education_level=st.selectbox(
-         "Education Level",
-        [
-        "High School",
-        "Bachelor's",
-        "Master's",
-        "PhD",
-        "Other"]
-    )   
-    employment_status = st.selectbox(
-         "Employment Status",
-        ["Employed",
-        "Self-employed",
-        "Student",
-        "Unemployed",
-        "Retired"]
-    )
-    monthly_income = st.number_input(
-        "Monthly Income",
-        min_value=0,
-        value=4000
-    )
-with col2:    
-    annual_income = st.number_input("Annual Income", min_value=0,value=50000)
+    age = st.number_input("Age", 18, 70, 25)
 
-    current_balance = st.number_input("Current Balance", min_value=0,value=10000)
+    gender = st.selectbox("Gender", ["Male", "Female"])
 
-    delinquency_history = st.number_input("Delinquency History", min_value=0,value=0)
-
-    debt_to_income_ratio = st.number_input(
-        "Debt to Income Ratio",
-        min_value=0.0,
-        max_value=100.0,
-        value=20.0
+    visit_day = st.selectbox(
+        "Visit Day",
+        ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
     )
-    interest_rate = st.number_input(
-        "Interest Rate",
-        min_value=0.0,
-        value=5.0
+
+    visit_time = st.selectbox(
+        "Visit Time",
+        ["Morning", "Afternoon", "Evening"]
     )
-    total_credit_limit = st.number_input(
-        "Total Credit Limit",
-        min_value=0,
-        value=50000
+
+    membership = st.selectbox("Membership", ["Yes", "No"])
+
+    beverage = st.selectbox(
+        "Beverage",
+        ["Coffee", "Latte", "Cappuccino", "Espresso", "Mocha", "Tea"]
     )
-with col3:
-    credit_score = st.number_input(
-        "Credit Score",
-        min_value=300,
-        max_value=900,
-        value=700
+
+    food_item = st.selectbox(
+        "Food Item",
+        ["Muffin", "Brownie", "Cookie", "Sandwich", "Cake", "None"]
     )
-    installment = st.number_input(
-        "Installment",
-        min_value=0,
-        value=500
+with col2:
+    quantity = st.number_input("Quantity", 1, 10, 1)
+
+    unit_price = st.number_input("Unit Price", 50.0, 500.0, 150.0)
+
+    total_bill = st.number_input("Total Bill", 50.0, 5000.0, 300.0)
+
+    payment_method = st.selectbox(
+        "Payment Method",
+        ["Cash", "Card", "UPI"]
     )
-    loan_amount = st.number_input(
-        "Loan Amount",
-        min_value=0,
-        value=10000
+
+    discount = st.number_input("Discount (%)", 0, 50, 0)
+
+    seating = st.selectbox(
+        "Seating",
+        ["Dine-in", "Takeaway"]
     )
-    
-    loan_purpose= st.selectbox(
-         "Loan Purpose",
-        ["Car",
-        "Debt consolidation",
-        "Business",
-        "Home",
-        "Medical",
-        "Education",
-        "Vacation",
-        "Other"]
-    )
-    
-    grade_subgrade =st.selectbox(
-         "Grade Subgrade",
-        ["A1", "A2", "A3", "A4", "A5",
-        "B1", "B2", "B3", "B4", "B5",
-        "C1", "C2", "C3", "C4", "C5",
-        "D1", "D2", "D3", "D4", "D5",
-        "E1", "E2", "E3", "E4", "E5",
-        "F1", "F2", "F3", "F4", "F5"]
-    )
-# Predict button
-if st.button("🔍 Predict", use_container_width=True, type="primary"):
 
-    # Encoding dictionaries
-    gender_map = {
-        "Male": 0,
-        "Female": 1,
-        "Other": 2
-    }
+    customer_rating = st.slider("Customer Rating", 1, 5, 4)
 
-    marital_map = {
-        "Single": 0,
-        "Married": 1,
-        "Divorced": 2,
-        "Widowed": 3
-    }
+# Manual encoding (must match training labels)
+gender = {"Female": 0, "Male": 1}[gender]
+visit_day = {
+    "Friday": 0,
+    "Monday": 1,
+    "Saturday": 2,
+    "Sunday": 3,
+    "Thursday": 4,
+    "Tuesday": 5,
+    "Wednesday": 6,
+}[visit_day]
 
-    education_map = {
-        "High School": 0,
-        "Bachelor's": 1,
-        "Master's": 2,
-        "PhD": 3,
-        "Other": 4
-    }
+visit_time = {
+    "Afternoon": 0,
+    "Evening": 1,
+    "Morning": 2,
+}[visit_time]
 
-    employment_map = {
-        "Employed": 0,
-        "Self-employed": 1,
-        "Student": 2,
-        "Unemployed": 3,
-        "Retired": 4
-    }
+membership = {"No": 0, "Yes": 1}[membership]
 
-    loan_purpose_map = {
-        "Car": 0,
-        "Debt consolidation": 1,
-        "Business": 2,
-        "Home": 3,
-        "Medical": 4,
-        "Education": 5,
-        "Vacation": 6,
-        "Other": 7
-    }
+beverage = {
+    "Cappuccino": 0,
+    "Coffee": 1,
+    "Espresso": 2,
+    "Latte": 3,
+    "Mocha": 4,
+    "Tea": 5,
+}[beverage]
 
-    grade_map = {
-        "A1":0, "A2":1, "A3":2, "A4":3, "A5":4,
-        "B1":5, "B2":6, "B3":7, "B4":8, "B5":9,
-        "C1":10, "C2":11, "C3":12, "C4":13, "C5":14,
-        "D1":15, "D2":16, "D3":17, "D4":18, "D5":19,
-        "E1":20, "E2":21, "E3":22, "E4":23, "E5":24,
-        "F1":25, "F2":26, "F3":27, "F4":28, "F5":29
-    }
+food_item = {
+    "Brownie": 0,
+    "Cake": 1,
+    "Cookie": 2,
+    "Muffin": 3,
+    "None": 4,
+    "Sandwich": 5,
+}[food_item]
 
-    # Create input data in the SAME ORDER used during training
-    input_data = pd.DataFrame({
-        "age": [age],
-        "monthly_income": [monthly_income],
-        "interest_rate": [interest_rate],
-        "installment": [installment],
-        "annual_income": [annual_income],
-        "total_credit_limit": [total_credit_limit],
-        "current_balance": [current_balance],
-        "delinquency_history": [delinquency_history],
-        "debt_to_income_ratio": [debt_to_income_ratio],
-        "credit_score": [credit_score],
-        "loan_amount": [loan_amount],
-        "education_level": [education_map[education_level]],
-        "employment_status": [employment_map[employment_status]],
-        "marital_status": [marital_map[marital_status]],
-        "loan_purpose": [loan_purpose_map[loan_purpose]],
-        "gender": [gender_map[gender]],
-        "grade_subgrade": [grade_map[grade_subgrade]]
-    })
+payment_method = {
+    "Card": 0,
+    "Cash": 1,
+    "UPI": 2,
+}[payment_method]
 
-    # Make prediction
-    prediction = model.predict(input_data)
+seating = {
+    "Dine-in": 0,
+    "Takeaway": 1,
+}[seating]
 
-    # Display result
-    if prediction[0] == 1:
-        st.success("✅ Loan is likely to be repaid.")
+# Prediction
+if st.button("Predict Purchase Category", use_container_width=True):
+
+    input_data = pd.DataFrame([[
+        10001,
+        age,
+        gender,
+        visit_day,
+        visit_time,
+        membership,
+        beverage,
+        food_item,
+        quantity,
+        unit_price,
+        total_bill,
+        payment_method,
+        discount,
+        seating,
+        customer_rating
+    ]], 
+    columns=[
+        "Customer_ID",
+        "Age",
+        "Gender",
+        "Visit_Day",
+        "Visit_Time",
+        "Membership",
+        "Beverage",
+        "Food_Item",
+        "Quantity",
+        "Unit_Price",
+        "Total_Bill",
+        "Payment_Method",
+        "Discount",
+        "Seating",
+        "Customer_Rating"
+    ])
+
+    prediction = model.predict(input_data)[0]
+
+    if prediction == 1:
+        st.success("✅ High Value Purchase")
     else:
-        st.error("❌ High risk: Loan may not be repaid.")
-
-    # Display prediction probability (if supported by the model)
+        st.warning("ℹ️ Normal Purchase")
+# Display prediction probability (if supported by the model)
     if hasattr(model, "predict_proba"):
         probability = model.predict_proba(input_data)[0]
 
         st.write("### Prediction Probability")
-        st.write(f"**Loan Not Repaid:** {probability[0]*100:.2f}%")
-        st.write(f"**Loan Repaid:** {probability[1]*100:.2f}%")
+        st.write(f"**High Purchase:** {probability[0]*100:.2f}%")
+        st.write(f"**Nornal Purchase:** {probability[1]*100:.2f}%")
 
         st.progress(float(probability[1]))
