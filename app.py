@@ -138,7 +138,7 @@ if st.button("Predict Purchase Category", use_container_width=True):
     "Customer_Rating": [customer_rating]
 })
 
-prediction = model.predict(input_data)[0]
+prediction = model.predict(input_data)
 
 if prediction == 1:
         st.success("✅ High Value Purchase")
