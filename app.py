@@ -21,7 +21,7 @@ st.sidebar.info(
 model = joblib.load("coffee_shop_model.pkl")
 st.write("Enter customer details below to predict")
 # Input fields
-col1,col2=st.column(2)
+col1,col2=st.columns(2)
 with col1:
     age = st.number_input("Age", 18, 70, 25)
 
