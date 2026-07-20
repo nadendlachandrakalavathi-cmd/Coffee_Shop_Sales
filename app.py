@@ -14,7 +14,7 @@ st.sidebar.title("🗒️Purchase Preduction")
 st.sidebar.info(
     """
     Enter the Customer details.
-    Click Predict to check weather the customer is likely to High Value Purchase or Normal Purchase")
+    Click Predict to check weather the customer is likely to High Value Purchase or Normal Purchase
     """
 )
 # Load trained model
@@ -136,9 +136,9 @@ if st.button("Predict Purchase Category", use_container_width=True):
     "Discount": [discount],
     "Seating": [seating],
     "Customer_Rating": [customer_rating]
-})
+    })
 
-prediction = model.predict(input_data)
+    prediction = model.predict(input_data)
 
 if prediction[0] == 1:
         st.success("✅ High Value Purchase")
