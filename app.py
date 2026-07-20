@@ -140,22 +140,22 @@ if st.button("Predict Purchase Category", use_container_width=True):
 
     prediction = model.predict(input_data)
 
-if prediction[0] == 1:
+    if prediction == 1:
         st.success("✅ High Value Purchase")
-else:
+    else:
         st.warning("ℹ️ Normal Purchase")
-# Display prediction probability (if supported by the model)
-if hasattr(model, "predict_proba"):
+    # Display prediction probability (if supported by the model)
+    if hasattr(model, "predict_proba"):
         probability = model.predict_proba(input_data)[0]
 
         st.write("### Prediction Probability")
         classes= model.classes_
         for cls,prob in zip(classes,probability):
             if cls==1:
-               st.write(f"**High Purchase:** {prob*100:.2f}%")
-               st.progress(float(prob))
+                st.write(f"**High Purchase:** {prob*100:.2f}%")
+                st.progress(float(prob))
             else:
-               st.write(f"**Nornal Purchase:** {prob*100:.2f}%")
+                st.write(f"**Nornal Purchase:** {prob*100:.2f}%")
 
 
 
