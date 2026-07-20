@@ -140,7 +140,7 @@ if st.button("Predict Purchase Category", use_container_width=True):
 
 prediction = model.predict(input_data)
 
-if prediction == 1:
+if prediction[0] == 1:
         st.success("✅ High Value Purchase")
 else:
         st.warning("ℹ️ Normal Purchase")
