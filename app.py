@@ -23,6 +23,7 @@ st.write("Enter customer details below to predict")
 # Input fields
 col1,col2=st.columns(2)
 with col1:
+    Customer_ID =st.number_input("Customer ID",100,1000,10000),
     age = st.number_input("Age", 18, 70, 25)
 
     gender = st.selectbox("Gender", ["Male", "Female"])
