@@ -70,56 +70,55 @@ with col2:
     customer_rating = st.slider("Customer Rating", 1, 5, 4)
 
 # Manual encoding (must match training labels)
-gender = {"Female": 0, "Male": 1}[gender]
-visit_day = {
-    "Friday": 0,
-    "Monday": 1,
-    "Saturday": 2,
-    "Sunday": 3,
-    "Thursday": 4,
-    "Tuesday": 5,
-    "Wednesday": 6,
-}[visit_day]
-
-visit_time = {
-    "Afternoon": 0,
-    "Evening": 1,
-    "Morning": 2,
-}[visit_time]
-
-membership = {"No": 0, "Yes": 1}[membership]
-
-beverage = {
-    "Cappuccino": 0,
-    "Coffee": 1,
-    "Espresso": 2,
-    "Latte": 3,
-    "Mocha": 4,
-    "Tea": 5,
-}[beverage]
-
-food_item = {
-    "Brownie": 0,
-    "Cake": 1,
-    "Cookie": 2,
-    "Muffin": 3,
-    "None": 4,
-    "Sandwich": 5,
-}[food_item]
-
-payment_method = {
-    "Card": 0,
-    "Cash": 1,
-    "UPI": 2,
-}[payment_method]
-
-seating = {
-    "Dine-in": 0,
-    "Takeaway": 1,
-}[seating]
-
-# Prediction
 if st.button("Predict Purchase Category", use_container_width=True):
+    gender = {"Female": 0, "Male": 1}[gender]
+    visit_day = {
+        "Friday": 0,
+        "Monday": 1,
+        "Saturday": 2,
+        "Sunday": 3,
+        "Thursday": 4,
+        "Tuesday": 5,
+        "Wednesday": 6,
+    }[visit_day]
+
+    visit_time = {
+        "Afternoon": 0,
+        "Evening": 1,
+        "Morning": 2,
+    }[visit_time]
+
+    membership = {"No": 0, "Yes": 1}[membership]
+
+    beverage = {
+        "Cappuccino": 0,
+        "Coffee": 1,
+        "Espresso": 2,
+        "Latte": 3,
+        "Mocha": 4,
+        "Tea": 5,
+    }[beverage]
+
+    food_item = {
+        "Brownie": 0,
+        "Cake": 1,
+        "Cookie": 2,
+        "Muffin": 3,
+        "None": 4,
+        "Sandwich": 5,
+    }[food_item]
+
+    payment_method = {
+        "Card": 0,
+        "Cash": 1,
+        "UPI": 2,
+    }[payment_method]
+
+    seating = {
+        "Dine-in": 0,
+        "Takeaway": 1,
+    }[seating]
+# Create input data in the SAME ORDER used during training
     input_data = pd.DataFrame({
     "Customer_ID": [10001],
     "Age": [age],
